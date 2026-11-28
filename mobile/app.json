@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "My IDE",
+    "slug": "my-ide",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F8EEEA",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "package": "com.myide.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

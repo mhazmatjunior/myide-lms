@@ -1,0 +1,628 @@
+/* ── Brand Fonts: Fraunces (Heading) · Libre Baskerville (Heading Alt) · DM Sans (Body + CTA) ── */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;700&display=swap');
+
+:root {
+  /* ── Brand Palette ─────────────────────────────────────── */
+  --brand-plum:        #231A2E;
+  --brand-blush:       #F8EEEA;
+  --brand-clay:        #D4AC90;
+
+  /* ── Derived shades ─────────────────────────────────────── */
+  --brand-plum-dark:   #1A1222;
+  --brand-plum-mid:    #2F2340;
+  --brand-plum-light:  #3A2D4D;
+  --brand-clay-hover:  #C4987A;
+  --brand-clay-faint:  rgba(212, 172, 144, 0.15);
+
+  /* ── Semantic tokens (Light Mode) ───────────────────────── */
+  --background:        var(--brand-blush);
+  --surface:           #ffffff;
+  --surface-raised:    #F1E1D9;
+
+  --foreground:        var(--brand-plum);
+  --foreground-soft:   var(--brand-plum-light);
+  --text-muted:        #6D5D6A;
+  --text-faint:        #9C8D9A;
+
+  --card-bg:           rgba(248, 238, 234, 0.92);
+  --card-border:       rgba(35, 26, 46, 0.1);
+  --input-bg:          #ffffff;
+  --input-border:      rgba(35, 26, 46, 0.18);
+
+  /* ── Accent = Desert Clay ───────────────────────────────── */
+  --accent:            var(--brand-clay);
+  --accent-hover:      var(--brand-clay-hover);
+  --accent-faint:      var(--brand-clay-faint);
+  --accent-text:       var(--brand-plum);
+
+  /* ── CTA Button ──────────────────────────────────────────── */
+  --cta-bg:            var(--brand-clay);
+  --cta-bg-hover:      var(--brand-clay-hover);
+  --cta-text:          var(--brand-plum);
+
+  --primary-button-bg:   var(--brand-plum);
+  --primary-button-text: var(--brand-plum);
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow:            rgba(35, 26, 46, 0.08);
+  --shadow-md:         rgba(35, 26, 46, 0.14);
+  --shadow-lg:         rgba(35, 26, 46, 0.22);
+
+  /* ── Radii & Transitions ─────────────────────────────────── */
+  --border-radius-sm:  8px;
+  --border-radius-md:  14px;
+  --border-radius-lg:  24px;
+  --transition-smooth: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Responsive Spacing ──────────────────────────────────── */
+  --page-padding-x:    24px;
+  --page-padding-y:    40px;
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-heading:      'Fraunces', 'Libre Baskerville', Georgia, serif;
+  --font-body:         'DM Sans', system-ui, sans-serif;
+  --font-cta:          'DM Sans', system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode: Plum surfaces, Blush text */
+  --background:        var(--brand-plum-dark);
+  --surface:           var(--brand-plum);
+  --surface-raised:    var(--brand-plum-mid);
+
+  --foreground:        var(--brand-blush);
+  --foreground-soft:   #EADDD7;
+  --text-muted:        #B9A9B3;
+  --text-faint:        #958590;
+
+  --card-bg:           rgba(35, 26, 46, 0.88);
+  --card-border:       rgba(248, 238, 234, 0.1);
+  --input-bg:          var(--brand-plum-dark);
+  --input-border:      rgba(248, 238, 234, 0.14);
+
+  --accent:            var(--brand-clay);
+  --accent-hover:      var(--brand-clay-hover);
+  --accent-faint:      var(--brand-clay-faint);
+  --accent-text:       var(--brand-clay);
+
+  --cta-bg:            var(--brand-clay);
+  --cta-bg-hover:      var(--brand-clay-hover);
+  --cta-text:          var(--brand-plum);
+
+  --primary-button-bg:   var(--brand-clay);
+  --primary-button-text: var(--brand-plum);
+
+  --shadow:            rgba(35, 26, 46, 0.4);
+  --shadow-md:         rgba(35, 26, 46, 0.55);
+  --shadow-lg:         rgba(35, 26, 46, 0.7);
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-body);
+}
+
+/* ── Heading Typography ───────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Glassmorphism Card ──────────────────────────────────── */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 24px 0 var(--shadow);
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 99px;
+  opacity: 0.6;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); }
+
+/* ── Interactive Elements ────────────────────────────────── */
+button, a { cursor: pointer; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ── Input Base Style ────────────────────────────────────── */
+input, textarea, select {
+  background: var(--input-bg);
+  color: var(--foreground);
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-faint);
+}
+
+/* ── Plyr Player Theme ───────────────────────────────────── */
+.plyr {
+  --plyr-color-main: var(--accent);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+}
+
+/* ── Utility ─────────────────────────────────────────────── */
+.surface { background: var(--surface); }
+.surface-raised { background: var(--surface-raised); }
+
+/* ══════════════════════════════════════════════════════════
+   NAVBAR – RESPONSIVE
+══════════════════════════════════════════════════════════ */
+
+.nav-user-meta {
+  display: none !important;
+}
+
+@media (min-width: 640px) {
+  .nav-user-meta {
+    display: flex !important;
+  }
+}
+
+/* Desktop nav links — hide on small screens */
+.nav-links-desktop {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Hamburger button — hidden on desktop */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-sm);
+  padding: 8px;
+  cursor: pointer;
+  color: var(--foreground);
+  width: 40px;
+  height: 40px;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--foreground);
+  border-radius: 2px;
+  transition: var(--transition-smooth);
+}
+
+/* Mobile nav drawer */
+.nav-mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+}
+
+.nav-mobile-drawer.open {
+  display: block;
+}
+
+.nav-mobile-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.nav-mobile-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(300px, 85vw);
+  background: var(--surface);
+  border-left: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 8px;
+  overflow-y: auto;
+  animation: slideInLeft 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-mobile-close {
+  align-self: flex-end;
+  background: none;
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-sm);
+  padding: 8px;
+  color: var(--foreground);
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.nav-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--border-radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  background: var(--accent-faint);
+  transition: var(--transition-smooth);
+  border: none;
+  text-align: left;
+  width: 100%;
+}
+
+.nav-mobile-link:hover {
+  background: var(--accent-faint);
+}
+
+.nav-mobile-user-info {
+  padding: 14px;
+  border-radius: var(--border-radius-sm);
+  background: var(--surface-raised);
+  border: 1px solid var(--card-border);
+  margin-top: 4px;
+}
+
+.nav-mobile-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--border-radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #c83232;
+  background: rgba(200, 50, 50, 0.06);
+  border: 1px solid rgba(200, 50, 50, 0.2);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  margin-top: 8px;
+}
+
+.nav-mobile-logout:hover {
+  background: rgba(200, 50, 50, 0.14);
+}
+
+/* ══════════════════════════════════════════════════════════
+   COURSE PLAYER – RESPONSIVE SIDEBAR
+══════════════════════════════════════════════════════════ */
+
+/* On mobile, sidebar is an overlay */
+.course-player-sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 9998;
+}
+
+.course-player-sidebar-overlay.active {
+  display: block;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+══════════════════════════════════════════════════════════ */
+
+/* ── Tablet & Mobile (≤ 768px) ───────────────────────── */
+@media (max-width: 768px) {
+
+  :root {
+    --page-padding-x: 16px;
+    --page-padding-y: 24px;
+  }
+
+  /* ── Navbar ── */
+  .nav-links-desktop {
+    display: none !important;
+  }
+
+  .nav-hamburger {
+    display: flex !important;
+  }
+
+  /* ── Dashboard ── */
+  .dashboard-header h1 {
+    font-size: 1.8rem !important;
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dashboard-courses-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Admin ── */
+  .admin-header h1 {
+    font-size: 1.8rem !important;
+  }
+
+  .admin-tabs {
+    gap: 12px !important;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .admin-course-editor-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Admin table: allow horizontal scroll */
+  .admin-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ── Course Player ── */
+  .course-player-layout {
+    flex-direction: column !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .course-player-sidebar {
+    /* On mobile sidebar becomes fixed overlay panel */
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    z-index: 9999 !important;
+    width: min(320px, 85vw) !important;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overscroll-behavior: contain !important;
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .course-player-sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
+
+  .course-player-main {
+    min-height: 100svh;
+  }
+
+  .course-player-nav-panel {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .course-player-nav-buttons {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .course-player-mark-btn {
+    width: 100% !important;
+  }
+
+  /* ── Login Page ── */
+  .login-card {
+    padding: 28px 20px !important;
+  }
+
+  /* ── General Utilities ── */
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  .stack-on-mobile {
+    flex-direction: column !important;
+  }
+
+  .full-width-on-mobile {
+    width: 100% !important;
+  }
+}
+
+/* ── Small Mobile (≤ 480px) ─────────────────────────── */
+@media (max-width: 480px) {
+
+  :root {
+    --page-padding-x: 14px;
+    --page-padding-y: 20px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.5rem !important;
+  }
+
+  .admin-header h1 {
+    font-size: 1.4rem !important;
+  }
+
+  /* Quick Login grid: single column on very small screens */
+  .login-quick-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Course player lesson nav buttons: full width */
+  .course-player-nav-buttons {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Admin member form: single column */
+  .admin-member-form {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Navbar padding reduction */
+  .navbar-inner {
+    padding: 10px 14px !important;
+  }
+}
+
+/* ── Large Desktop (≥ 1280px) ──────────────────────── */
+@media (min-width: 1280px) {
+  :root {
+    --page-padding-x: 32px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   BRAND TYPOGRAPHY UTILITIES
+══════════════════════════════════════════════════════════ */
+
+/* Fraunces heading — main messages */
+.heading-brand {
+  font-family: 'Fraunces', 'Libre Baskerville', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Libre Baskerville — heading alternative */
+.heading-alt {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* DM Sans body */
+.body-brand {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BRAND CTA BUTTON — Clay fill · Plum text · DM Sans Bold
+══════════════════════════════════════════════════════════ */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--cta-text);
+  background: var(--cta-bg);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.btn-cta:hover {
+  background: var(--cta-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(212, 172, 144, 0.35);
+}
+
+/* Plum variant */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--brand-blush);
+  background: var(--brand-plum);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: var(--brand-plum-mid);
+  transform: translateY(-1px);
+}
+
+/* Clay tag/badge utility */
+.tag-clay {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 0.78rem;
+  background: var(--brand-clay);
+  color: var(--brand-plum);
+  border-radius: 99px;
+  padding: 2px 10px;
+  display: inline-block;
+}
